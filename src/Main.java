@@ -1,15 +1,50 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner scanner = new Scanner(System.in);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        System.out.print("Введите количество голосов: ");
+        int smsCount = scanner.nextInt();
+        int[][] votingResult = new int[2][16];
+        int numberPair = 0;
+
+        for (int i = 0; i < 16; i++) {
+            votingResult[0][i] = i + 1;
         }
+
+        for (int i = 0; i < smsCount; i++) {
+            System.out.print("Номер голосующего " + (i + 1) + ": ");
+            numberPair = scanner.nextInt();
+            votingResult[1][numberPair - 1]++;
+        }
+
+        System.out.println(" ");
+
+        for (int j = 0; j < 16; j++) {
+            System.out.println(votingResult[0][j] + " - " + votingResult[1][j] + " голоса(ов)");
+        }
+
+        for (int i = 0; i < 16 - 1; i++) {
+            for (int j = 0; j < 16 - i - 1; j++) {
+                if (votingResult[1][j] < votingResult[1][j + 1]) {
+                    int tempVotes = votingResult[1][j];
+                    votingResult[1][j] = votingResult[1][j + 1];
+                    votingResult[1][j + 1] = tempVotes;
+
+                    int tempPair = votingResult[0][j];
+                    votingResult[0][j] = votingResult[0][j + 1];
+                    votingResult[0][j + 1] = tempPair;
+                }
+            }
+        }
+
+        System.out.println("\nРезультаты голосования: ");
+
+        for (int j = 0; j < 16; j++) {
+            System.out.println(votingResult[0][j] + " - " + votingResult[1][j] + " голоса(ов)");
+        }
+
+        scanner.close();
     }
 }
